@@ -15,6 +15,10 @@ export const ArticlePage: FC<ArticlePageProps> = ({
   onNavigate,
   onSelectArticle,
 }) => {
+  const footnoteStart = article.content.indexOf('Footnotes');
+  const paragraphs = footnoteStart < 0 ? article.content : article.content.slice(0, footnoteStart);
+  const footnotes = footnoteStart < 0 ? [] : article.content.slice(footnoteStart + 1);
+  const compactCover = article.image === '/uploads/windrush-nurses.jpg';
   const related = articles
     .filter((candidate) => candidate.id !== article.id)
     .map((candidate) => ({
@@ -57,11 +61,11 @@ export const ArticlePage: FC<ArticlePageProps> = ({
         </header>
 
         {article.image && (
-          <figure className="mx-auto w-full max-w-5xl">
+          <figure className={compactCover ? "mx-auto w-full max-w-2xl" : "mx-auto w-full max-w-5xl"}>
             <img
               src={article.image}
-              alt={article.caption || article.title}
-              className="max-h-[38rem] w-full border border-[#3B241C]/15 object-cover"
+              alt={compactCover ? "Three nurses wearing white uniforms and traditional nursing caps." : article.caption || article.title}
+              className={compactCover ? "mx-auto max-h-[28rem] h-auto w-full object-contain" : "max-h-[38rem] w-full border border-[#3B241C]/15 object-cover"}
             />
             {article.caption && (
               <figcaption className="mt-2 text-xs text-[#7A3E2D]">{article.caption}</figcaption>
@@ -77,15 +81,35 @@ export const ArticlePage: FC<ArticlePageProps> = ({
               </blockquote>
             )}
             <div className="space-y-6">
-              {article.content.map((paragraph, index) => (
+              {paragraphs.map((paragraph, index) => (
                 <p
                   key={`${article.id}-${index}`}
                   className="whitespace-pre-line font-serif text-lg leading-[1.85] text-[#3B241C]/90"
                 >
-                  {paragraph}
+                  {footnotes.length ? paragraph.split(/(\[\d+\])/g).map((part, i) => {
+                    const ref = part.match(/^\[(\d+)\]$/);
+                    return ref ? <sup key={i}><a id={`ref-${ref[1]}`} href={`#note-${ref[1]}`} className="text-[#6D2638] underline">{ref[1]}</a></sup> : part;
+                  }) : paragraph}
                 </p>
               ))}
             </div>
+            {footnotes.length > 0 && (
+              <section className="mt-10 border-t border-[#3B241C]/15 pt-5" aria-label="Footnotes">
+                <h2 className="font-editorial text-xl text-[#3B241C]">Footnotes</h2>
+                <ol className="mt-3 list-decimal space-y-3 pl-5 font-serif text-sm leading-relaxed text-[#3B241C]">
+                  {footnotes.map((note, index) => {
+                    const match = note.match(/^\[(\d+)\]\s*(.*?)(https?:\/\/\S+)$/);
+                    if (!match) return <li key={index}>{note}</li>;
+                    return (
+                      <li key={index} id={`note-${match[1]}`} className="break-words">
+                        {match[2]}<a href={match[3]} className="text-[#6D2638] underline [overflow-wrap:anywhere]">{match[3]}</a>{' '}
+                        <a href={`#ref-${match[1]}`} aria-label={`Return to reference ${match[1]}`} className="text-[#6D2638]">↩</a>
+                      </li>
+                    );
+                  })}
+                </ol>
+              </section>
+            )}
             <div className="mt-10 flex flex-wrap gap-2 border-t border-[#3B241C]/15 pt-5" aria-label="Article tags">
               {article.tags.map((tag) => (
                 <span key={tag} className="border border-[#3B241C]/20 px-3 py-1.5 text-xs text-[#7A3E2D]">
