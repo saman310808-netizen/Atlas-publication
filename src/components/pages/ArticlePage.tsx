@@ -110,13 +110,6 @@ export const ArticlePage: FC<ArticlePageProps> = ({
                 </ol>
               </section>
             )}
-            <div className="mt-10 flex flex-wrap gap-2 border-t border-[#3B241C]/15 pt-5" aria-label="Article tags">
-              {article.tags.map((tag) => (
-                <span key={tag} className="border border-[#3B241C]/20 px-3 py-1.5 text-xs text-[#7A3E2D]">
-                  {tag}
-                </span>
-              ))}
-            </div>
           </div>
 
           <aside className="h-fit border-y border-[#3B241C]/15 py-5 lg:border-l lg:border-y-0 lg:pl-6">
