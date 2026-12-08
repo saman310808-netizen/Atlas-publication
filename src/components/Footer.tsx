@@ -10,23 +10,6 @@ interface FooterProps {
 export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   return (
     <footer className="bg-[#795B55] text-[#FFF9F2] border-t border-[#795B55] relative overflow-hidden">
-      {/* Top Footer Ribbon */}
-      <div className="border-b border-[#FFF9F2]/20 bg-[#8A6860]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-          <div className="md:col-span-7 space-y-2">
-            
-            <h3 className="font-editorial text-2xl sm:text-3xl font-medium text-[#F5E9DE]">
-              Explore articles and perspectives from The Atlas.
-            </h3>
-            <p className="text-xs text-[#D7C6AE] max-w-lg">
-              Explore the publication and stay connected with The Atlas.
-            </p>
-          </div>
-
-          <div className="md:col-span-5 flex justify-start md:justify-end"><button type="button" onClick={() => onNavigate('notes-from')} className="border-b border-[#F5E9DE]/60 pb-2 text-xs font-semibold uppercase tracking-widest">Read the latest articles ↗</button></div>
-        </div>
-      </div>
-
       {/* Main Footer Directory */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">

@@ -55,9 +55,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onSelectArticle, onExp
 {leadArticle && (
       <div className="atlas-editors-strip">
         <div className="atlas-editors-heading">
-          <span className="atlas-section-eyebrow">CURATED BY THE EDITORS</span>
           <h2>Editorial Picks</h2>
-          <p>Writing selected by the Editors-in-Chief.</p>
         </div>
         <div className="atlas-editors-feature">
           {(

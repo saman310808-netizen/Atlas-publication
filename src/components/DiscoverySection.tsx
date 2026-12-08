@@ -187,7 +187,9 @@ export const DiscoverySection: React.FC<DiscoverySectionProps> = ({
                   <div className="flex items-center gap-2 truncate">
                     <Globe2 className="w-3.5 h-3.5 text-[#6D2638] shrink-0" />
                     <span className="font-medium text-[#3B241C] truncate">{article.author.name}</span>
-                    <span className="text-[#7A3E2D]/80 truncate">({article.author.origin})</span>
+                    {article.author.origin && !['americas', 'europe', 'asia', 'mena', 'sub-saharan-africa', 'australia-oceania'].includes(article.author.origin.toLowerCase()) && (
+                      <span className="text-[#7A3E2D]/80 truncate">({article.author.origin})</span>
+                    )}
                   </div>
 
                   <span className="text-[#6D2638] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0">
