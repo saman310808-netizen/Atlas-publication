@@ -91,7 +91,7 @@ export const ArticleCard: FC<ArticleCardProps> = ({
     className="group block w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6D2638] focus-visible:ring-offset-4 focus-visible:ring-offset-[#F5E9DE]"
   >
     <article className="h-full overflow-hidden border border-[#3B241C]/15 bg-[#F5E9DE] transition-colors duration-200 group-hover:border-[#6D2638]/55">
-      {!compact && (
+      {!compact && article.image && (
         <div className="relative aspect-[4/3] overflow-hidden border-b border-[#3B241C]/10 bg-[#D7C6AE]/40">
           <img
             src={article.image}

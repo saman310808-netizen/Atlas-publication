@@ -142,6 +142,7 @@ export const DiscoverySection: React.FC<DiscoverySectionProps> = ({
               >
                 <div>
                   {/* Article Card Imagery with hairline border and measured scrim */}
+                  {article.image && (
                   <div className="relative aspect-[4/3] overflow-hidden bg-[#D7C6AE]/40 border-b border-[#3B241C]/10">
                     <img
                       src={article.image}
@@ -153,9 +154,11 @@ export const DiscoverySection: React.FC<DiscoverySectionProps> = ({
                       {article.categoryLabel}
                     </div>
                   </div>
+                  )}
 
                   {/* Card Editorial Text */}
                   <div className="p-6 space-y-3">
+                    {!article.image && <p className="text-[11px] uppercase tracking-wider font-semibold text-[#6D2638]">{article.categoryLabel}</p>}
                     {/* Zero-Pill Metadata: Clean unboxed text with typographic separators */}
                     <div className="flex items-center gap-2 text-xs text-[#7A3E2D]">
                       <span className="font-medium text-[#7A3E2D]">{article.issue}</span>

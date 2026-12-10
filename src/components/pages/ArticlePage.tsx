@@ -15,8 +15,10 @@ export const ArticlePage: FC<ArticlePageProps> = ({
   onNavigate,
   onSelectArticle,
 }) => {
+  const referenceStart = article.content.indexOf('References');
+  const references = referenceStart < 0 ? [] : article.content.slice(referenceStart + 1);
   const footnoteStart = article.content.indexOf('Footnotes');
-  const paragraphs = footnoteStart < 0 ? article.content : article.content.slice(0, footnoteStart);
+  const paragraphs = referenceStart >= 0 ? article.content.slice(0, referenceStart) : footnoteStart < 0 ? article.content : article.content.slice(0, footnoteStart);
   const footnotes = footnoteStart < 0 ? [] : article.content.slice(footnoteStart + 1);
   const compactCover = article.image === '/uploads/windrush-nurses.jpg';
   const related = articles
@@ -93,6 +95,21 @@ export const ArticlePage: FC<ArticlePageProps> = ({
                 </p>
               ))}
             </div>
+            {references.length > 0 && (
+              <section className="mt-10 border-t border-[#3B241C]/15 pt-5" aria-label="References">
+                <h2 className="font-editorial text-xl font-semibold text-[#3B241C]">References</h2>
+                <div className="mt-4 space-y-4 font-serif text-sm leading-relaxed text-[#3B241C]">
+                  {references.map((reference, index) => (
+                    <p key={index} className="break-words">
+                      {reference.split(/(\*[^*]+\*|https?:\/\/\S+)/g).map((part, i) =>
+                        part.startsWith('*') && part.endsWith('*') ? <em key={i}>{part.slice(1, -1)}</em> :
+                        /^https?:\/\//.test(part) ? <a key={i} href={part} className="text-[#6D2638] underline [overflow-wrap:anywhere]">{part}</a> : part
+                      )}
+                    </p>
+                  ))}
+                </div>
+              </section>
+            )}
             {footnotes.length > 0 && (
               <section className="mt-10 border-t border-[#3B241C]/15 pt-5" aria-label="Footnotes">
                 <h2 className="font-editorial text-xl text-[#3B241C]">Footnotes</h2>
